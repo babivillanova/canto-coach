@@ -1,0 +1,40 @@
+const pairs = {
+  heading:['Personal singing lesson','Aula de canto'],
+  settings:['Audio settings','Ajustes de áudio'],cut:['Stop audio','Parar som'],end:['End','Encerrar'],
+  board:['Lesson board','Lousa da aula'],previous:['Previous passages','Trechos anteriores'],next:['Next passages','Próximos trechos'],
+  up:['↗ Lift','↗ Subir'],down:['↘ Lower','↘ Descer'],strong:['Emphasis','Dar peso'],soft:['Light','Leve'],hold:['Sustain','Sustentar'],breath:['// Breathe','// Respirar'],erase:['Erase','Apagar'],undo:['Undo','Desfazer'],
+  hint:['Pick a mark, then a word. Use the pencil to change the line or its target note.','Escolha uma marca e toque em uma palavra. Use o lápis para mudar a frase ou a nota de entrada.'],
+  pitch:['Pitch','Afinação'],estimated:['Estimated pitch. Accompaniment can interfere. Click the chart to hear a reference note.','Altura estimada. O acompanhamento pode interferir. Clique no gráfico para ouvir uma nota de referência.'],
+  original:['Original','Original'],you:['Your voice','Sua voz'],coach:['Coach','Professor'],history:['History','Histórico'],repeat:['Hear cue','Ouvir orientação'],
+  analysis:['First listen','Primeira escuta'],compare:['Listen side by side','Escuta lado a lado'],phrase:['Phrase','Frase'],whole:['Full track','Faixa inteira'],
+  a:['▶ Original','▶ Original'],b:['▶ You','▶ Você'],save:['Save','Guardar'],pair:['Play both','Ouvir as duas'],loop:['Loop','Repetir'],
+  piano:['Piano','Piano de apoio'],octave:['Octave','Oitava'],tonic:['Starting note','Nota de entrada'],escape:['Esc pauses the mic','Esc pausa o microfone'],
+  voice:['Coach voice','Voz do professor'],audition:['Try voice','Testar voz'],mode:['Response','Resposta'],
+  fast:['Quick responses','Ágil'],full:['Longer pauses','Mais tempo para respirar'],note:['Hold one note','Treinar nota sustentada'],entry:['Phrase entrance','Treinar entrada da frase'],
+  fastHint:['Shorter pauses in a guided lesson. Sing one phrase at a time.','Pausas curtas na aula guiada. Cante uma frase de cada vez.'],
+  commands:['Try “play the original” or “give me the note”.','Diga “toca o original” ou “me dá a nota”.'],
+  fullHint:['Allow 1.12 seconds for a breath between phrases.','Uma pausa de 1,12 s para respirar entre frases.'],
+  noteHint:['In Phrase mode, hold the indicated note for 1–3 seconds. Local pitch feedback.','No modo Frase, sustente a nota indicada por 1 a 3 segundos. Correção de afinação local.'],
+  entryHint:['In Phrase mode, sing without accompaniment. The first 160 ms are compared to the starting key.','No modo Frase, cante sem acompanhamento. Os primeiros 160 ms são comparados à nota de entrada.'],
+  sensitivity:['Mic sensitivity','Sensibilidade do microfone'],near:['Near me','Perto de mim'],focus:['Reject more background noise','Mais restrita'],softMic:['Soft singing','Canto suave'],filter:['Reduce background noise','Reduzir ruído de fundo'],
+  optionsInfo:['Use headphones. The mic pauses during playback. Local drills check pitch only. Uncertain clips in guided mode go to your coach.','Use fones. O microfone pausa na reprodução. Os exercícios locais avaliam a afinação. Na aula guiada, trechos incertos vão ao professor.'],
+  edit:['Edit phrase','Editar frase'],lyric:['Lyric or passage label','Letra ou nome do trecho'],mark:['Board note','Anotação'],exercise:['Exercise','Exercício'],target:['Starting key (MIDI 36–84)','Nota de entrada (MIDI 36–84)'],apply:['Apply','Aplicar'],
+  live:['Live lesson','Aula ao vivo'],practice:['Individual practice','Prática individual'],ready:['Coach connected','Professor conectado'],off:['Mic off','Microfone desligado'],
+  idle:['Waiting for your voice','Aguardando sua voz'],waiting:['Waiting for feedback','Aguardando orientação'],detected:['Sound detected','Som detectado'],noise:['Measuring room noise…','Medindo ruído…'],
+  pause:['Pause','Pausar'],start:['Start lesson','Começar aula'],solo:['Practice','Praticar'],joining:['Connecting…','Conectando…'],busy:['Room in use','Sala em uso'],
+  join:['Coach ready. Pause and restart to join.','Professor disponível. Pause e retome para entrar.'],
+  privacy:['Guided lesson · voice clips go to this Codex session after pauses, except local drills and recognized shortcuts. Only saved takes remain on disk.','Aula guiada · os trechos de voz vão para esta sessão do Codex nas pausas, exceto exercícios e comandos locais. Só as tentativas guardadas ficam no disco.'],
+  soloPrivacy:['Practice stays on this device. Ask the agent to connect for a guided lesson.','A prática fica neste dispositivo. Peça ao agente para se conectar para a aula guiada.'],
+  first:['Initial recording','Gravação inicial'],take:['Take','Tentativa'],saved:['Saved','Guardada'],none:['No matching take yet','Sem tentativa correspondente'],close:['Close','Fechar'],
+  noMic:['Check microphone access and try again.','Confira a permissão do microfone e tente novamente.'],noServer:['Room disconnected. Mic off. Reopen the lesson.','Sala desconectada. Microfone desligado. Reabra a aula.'],
+  playback:['Playing · mic off','Reproduzindo · microfone em pausa'],noVoice:['Voice unavailable. Read the cue or choose another voice in Audio settings.','Voz indisponível. Leia a orientação ou escolha outra voz nos ajustes.'],
+  noAudio:['Cannot play this audio.','Não foi possível tocar este áudio.'],noSave:['Could not save this take.','Não foi possível guardar esta tentativa.'],
+  noPitch:['No reliable reading. Try again without accompaniment.','Sem leitura segura. Tente outra vez sem acompanhamento.'],
+  text:['Captions only','Apenas texto'],local:['Local voice','Voz local'],sample:["Let's sing that phrase again. Go gently into the first note.",'Vamos cantar essa frase de novo. Entre de leve na primeira nota.'],
+  median:['Median','Mediana'],teacher:['Coach','Professor'],command:['Command','Comando'],turn:['Conversation','Conversa'],bridge:['Connection','Comunicação'],delay:['Pause','Pausa'],voiceTime:['Audio','Áudio'],retry:['Restart the lesson to load the new song.','Reabra a aula para carregar a nova música.'],
+  permission:['Allow microphone access in your browser.','Libere o microfone no navegador.']
+}
+export function language(code){
+  const ix=code==='pt'?1:0
+  return Object.fromEntries(Object.entries(pairs).map(([k,v])=>[k,v[ix]]))
+}

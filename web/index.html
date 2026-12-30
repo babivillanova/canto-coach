@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canto</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/room.js"></script>
+</head>
+<body>
+<div id="loading" role="status">Canto · …</div>
+<main hidden>
+<header>
+<div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5 16v6m7-14v21m7-25v30m7-23v16m7-12v8"/></svg>Canto</div>
+<span id="badge"></span><span id="clock">00:00</span><span id="status" role="status"></span>
+<div class="actions">
+<button id="settings" data-t="settings"></button><button id="silence" hidden data-t="cut"></button>
+<button id="end" hidden data-t="end"></button><button id="start" class="primary" disabled></button>
+</div>
+</header>
+<p id="error" hidden role="alert"></p>
+<div id="intro"><div><small id="eyebrow"></small><h1 id="title"></h1></div><p id="goal"></p></div>
+<div class="grid">
+<div class="left">
+<section id="board">
+<div class="between"><h2 data-t="board"></h2><div class="line"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div></div>
+<div id="lines"></div>
+<div id="tools" class="line"></div><small data-t="hint"></small>
+</section>
+<section>
+<div class="between"><h2 data-t="pitch"></h2><strong id="pitchLabel"></strong></div>
+<div class="line legend"><span data-t="original"></span><span id="you"></span></div>
+<canvas id="pitch"></canvas><small data-t="estimated"></small>
+</section>
+</div>
+<div class="right">
+<section class="coach">
+<div class="between"><h2 data-t="coach"></h2><button id="history" data-t="history"></button></div>
+<p id="advice" aria-live="polite"></p>
+<button id="repeat" data-t="repeat"></button>
+<details id="analysis" open><summary data-t="analysis"></summary><p id="review"></p></details>
+<details id="timings" hidden><summary id="median"></summary><div id="measurements"></div></details>
+</section>
+<section>
+<div class="between"><h2 data-t="compare"></h2><select id="scope"><option value="line" data-t="phrase"></option><option value="all" data-t="whole"></option></select></div>
+<div class="track"><button id="a" data-t="a"></button><span id="timeA"></span></div>
+<canvas id="waveA"></canvas>
+<div class="track"><button id="b" data-t="b"></button><select id="take"></select><button hidden id="save" data-t="save"></button></div>
+<canvas id="waveB"></canvas>
+<div class="line"><button id="both" data-t="pair"></button>
+<select id="rate"><option value="1">1×</option><option value="0.85">0.85×</option><option value="0.7">0.7×</option></select>
+<label class="inline"><input id="loop" type="checkbox"><span data-t="loop"></span></label></div>
+</section>
+<section><div class="between"><h2 data-t="piano"></h2><div class="line"><button id="down">−</button><span id="range"></span><button id="up">+</button></div></div>
+<div id="keys"></div><button class="softBtn" id="tonic"></button>
+</section></div>
+</div>
+<footer><span id="privacy"></span><span data-t="escape"></span></footer>
+</main>
+<dialog id="options">
+<div class="between"><h2 data-t="settings"></h2><button class="close">×</button></div>
+<label><span data-t="voice"></span><select id="voice"></select></label>
+<button id="audition" data-t="audition"></button>
+<label><span data-t="mode"></span><select id="mode"><option value="fast" data-t="fast"></option><option value="full" data-t="full"></option><option value="note" data-t="note"></option><option value="entry" data-t="entry"></option></select></label>
+<small id="modeHelp"></small>
+<label><span data-t="sensitivity"></span><select id="gate"><option value="near" data-t="near"></option><option value="focus" data-t="focus"></option><option value="soft" data-t="softMic"></option></select></label>
+<label class="inline"><input id="filter" type="checkbox" checked><span data-t="filter"></span></label>
+<p data-t="optionsInfo"></p>
+</dialog>
+<dialog id="comments"><div class="between"><h2 data-t="history"></h2><button class="close">×</button></div><ol></ol></dialog>
+<dialog id="editor"><form><div class="between"><h2 data-t="edit"></h2><button type="button" class="close">×</button></div>
+<label><span data-t="lyric"></span><textarea id="lyric" required maxlength="500"></textarea></label>
+<label><span data-t="mark"></span><input id="noteText" maxlength="160"></label>
+<label><span data-t="exercise"></span><textarea id="cue" maxlength="500"></textarea></label>
+<label><span data-t="target"></span><input type="number" id="midi" min="36" max="84" required></label>
+<button type="submit" class="primary" data-t="apply"></button></form></dialog>
+</body></html>
